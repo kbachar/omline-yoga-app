@@ -64,7 +64,8 @@
               "buildTarget": "omline-yoga-app:build:production"
             },
             "development": {
-              "buildTarget": "omline-yoga-app:build:development"
+              "buildTarget": "omline-yoga-app:build:development",
+              "proxyConfig": "proxy.conf.json"
             }
           },
           "defaultConfiguration": "development"

@@ -7,10 +7,11 @@ import { AsyncPipe } from '@angular/common';
 import { MainHeader } from '../../shared/main-header-component/main-header/main-header';
 import { ClassesNavbar } from '../../shared/classes-navbar-component/classes-navbar/classes-navbar';
 import { YogaClass } from '../../shared/yoga-class-component/yoga-class/yoga-class';
+import { VideoPlayer } from '../../shared/video-player-component/video-player/video-player';
 
 @Component({
   selector: 'app-yoga-class-page',
-  imports: [AsyncPipe, MainHeader, ClassesNavbar, YogaClass],
+  imports: [AsyncPipe, MainHeader, ClassesNavbar, YogaClass, VideoPlayer],
   templateUrl: './yoga-class-page.html',
   styleUrl: './yoga-class-page.css',
 })

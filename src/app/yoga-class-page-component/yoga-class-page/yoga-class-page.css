@@ -13,15 +13,6 @@ body {
     gap: 50px;
 }
 
-video {
-    width: 853px;
-    border-radius: 10px;
-}
-
-video::-webkit-media-controls-overflow-button {
-    display: none;
-}
-
 .back-container {
     display: flex;
     align-self: flex-start;

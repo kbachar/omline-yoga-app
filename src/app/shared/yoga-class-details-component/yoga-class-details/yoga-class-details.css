@@ -82,7 +82,6 @@
 .video-preview,
 video {
     height: 365px;  
-    width: 665px;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
@@ -94,11 +93,9 @@ video {
 .video-preview {
     align-items: center;
     justify-content: center;
-
 }
 
 .video-preview-img {
-    width: 97px;
     font-family: 'Mona Sans';
     font-style: normal;
     font-weight: 400;
@@ -108,7 +105,7 @@ video {
     align-items: center;
     text-transform: capitalize;
     color: rgba(48, 66, 165, 0.7);
-    margin: 0;
+    border-radius: 10px;
 }
 
 .labels-container {

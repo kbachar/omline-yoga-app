@@ -12,6 +12,11 @@ ng serve
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
+For local video playback, start the Functions emulator for `yoga-app-a3585`
+from the separate functions project on `127.0.0.1:5001`. The development server
+proxies `/api/video` to its `streamVideo` function. Restart `ng serve` after
+changing the proxy configuration.
+
 ## Code scaffolding
 
 Angular CLI includes powerful code scaffolding tools. To generate a new component, run:

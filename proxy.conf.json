@@ -1,0 +1,8 @@
+{
+  "/api/video": {
+    "target": "http://127.0.0.1:5001",
+    "pathRewrite": {
+      "^/api/video": "/yoga-app-a3585/us-central1/streamVideo"
+    }
+  }
+}

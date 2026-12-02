@@ -1,0 +1,13 @@
+<!-- <button type="button" [disabled]="loading()" (click)="load()">
+  {{ loading() ? 'Loading…' : 'Load class' }}
+</button> -->
+
+@if (error()) {
+<p role="alert">{{ error() }}</p>
+}
+
+@if (videoUrl()) {
+<video [src]="videoUrl()" controls controlsList="nodownload noremoteplayback" disablePictureInPicture preload="metadata"
+  (contextmenu)="$event.preventDefault()"></video>
+}
+`
