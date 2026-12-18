@@ -64,9 +64,9 @@
             @else if (yogaClass.videoLink == '') {
             <div class="upload-details-container">
                 <div class="upload-container">
-                    <input #fileInput type="file" hidden (change)="onSelectVideo($event)" />
-                    <button (click)="fileInput.click()">upload video</button>
-                    <label class="video-name" [innerText]="'file name'">{{photoFile?.name}}</label>
+                    <input #videoFileInput type="file" accept="video/*,.mp4" hidden (change)="onSelectVideo($event)" />
+                    <button type="button" (click)="videoFileInput.click()">upload video</button>
+                    <label class="video-name">{{ videoFile?.name || 'file name' }}</label>
                 </div>
                 <label class="or">or</label>
                 <app-text-box [inputType]="'text'" [placeholderValue]="'add video link'"
@@ -78,8 +78,8 @@
             <app-text-box [inputType]="'text'" [inputValue]="yogaClass.videoLink" [readonly]="true"
                 [textBoxWidth]="565"></app-text-box>
             }
-            @if (photoPreview()) {
-            <video [src]="photoPreview()" controls controlsList="nodownload noremoteplayback" disablePictureInPicture
+            @if (videoPreview()) {
+            <video [src]="videoPreview()" controls controlsList="nodownload noremoteplayback" disablePictureInPicture
                 (contextmenu)="$event.preventDefault()"></video>
             }
             @else {
@@ -87,6 +87,19 @@
                 <img class="video-preview-img" src="/assets/images/video-preview.png" alt="No video selected">
             </div>
             }
+
+            <div class="thumbnail-container">
+                <div class="file-container">
+                    @if (!(isAdmin | async)) {
+                    <input #imageFileInput type="file" accept="image/*" hidden (change)="onSelectImage($event)" />
+                    <button type="button" (click)="imageFileInput.click()">upload thumbnail image Link</button>
+                    }
+                    <label class="video-name">{{ photoFileName() || 'file name' }}</label>
+                </div>
+                @if (photoPreview()) {
+                <img class="thumbnail" [src]="photoPreview()" alt="Class thumbnail">
+                }
+            </div>
 
             @if (yogaClass.id != '') {
             <div class="labels-container">

@@ -1,0 +1,48 @@
+.mobile-home {
+    background: #0B133A;    
+}
+
+.main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+img {
+    width: 50px;
+}
+
+.main h1 {
+    width: 274px;
+    height: 68px;
+
+    font-family: 'Cinzel Decorative';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 26px;
+    line-height: 34px;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    text-transform: capitalize;
+    color: #FFF8E6;
+}
+
+.main h2 {
+    width: 292px;
+    height: 65px;
+
+    font-family: 'Montserrat';
+    font-style: italic;
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 14px;
+    text-align: center;
+    text-transform: capitalize;
+    color: #FFF8E6;
+}
+
+.divider {
+    width: 292px;
+    border: 1px solid #7983B0;
+}

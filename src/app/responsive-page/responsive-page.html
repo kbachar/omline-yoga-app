@@ -1,0 +1,16 @@
+@switch (page()) {
+  @case ('home') {
+    @if (isMobile()) {
+      <app-mobile-home-page-component />
+    } @else {
+      <app-home-page-component />
+    }
+  }
+  @case ('classes') {
+    @if (isMobile()) {
+      <app-mobile-yoga-page-component />
+    } @else {
+      <app-classes-page />
+    }
+  }
+}

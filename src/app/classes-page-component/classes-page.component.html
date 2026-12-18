@@ -23,12 +23,15 @@
         </app-message-component>
 
         <div class="selected-classes-main-container">
-          <img class="arrow-left" src="/assets/images/arrow-left.png">
+          <img class="arrow-left"
+           src="/assets/images/arrow-left.png">
 
           <div class="selected-classes-container">
             @for (selectedClass of selectedClasses; track selectedClass.id) {
             <div class="selected-class-small">
-              <video [src]="selectedClass.videoLink" preload="metadata"></video>
+              <img [src]="selectedClass.thumbnailImageUrl">
+              <!-- <video [src]="selectedClass.videoLink" preload="metadata" disablePictureInPicture
+                            (contextmenu)="$event.preventDefault()"></video> -->
               <div class="selected-class-caption">
                 <span (click)="removeSelectedClass(selectedClass)">X</span>
                 {{ selectedClass.title }}

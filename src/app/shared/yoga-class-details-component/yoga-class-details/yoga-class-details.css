@@ -31,12 +31,30 @@
     flex-direction: column;
 }
 
+.thumbnail-container {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.file-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.thumbnail {
+    height: 120px;
+    margin-left: auto;
+}
 .left-side .divider {
     border: 1px solid #CAD7DC;
     margin: 0;
 }
 
 .right-side {
+    width: 555px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -81,7 +99,7 @@
 
 .video-preview,
 video {
-    height: 365px;  
+    width: 555px;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
@@ -93,6 +111,8 @@ video {
 .video-preview {
     align-items: center;
     justify-content: center;
+    width: 555px;
+    height: 365px;  
 }
 
 .video-preview-img {
@@ -109,11 +129,12 @@ video {
 }
 
 .labels-container {
+    width: 555px;
     margin-top: 20px;
     display: flex;
     flex-direction: row;
     justify-content: space-between;
-    gap: 150px;
+    gap: 100px;
 }
 
 .start-label-container {
@@ -180,7 +201,6 @@ label {
 
 button {
     box-sizing: border-box;
-    width: 136px;
     height: 46px;
     background: rgba(194, 235, 233, 0.2);
     border: 1px solid #CAD7DC;

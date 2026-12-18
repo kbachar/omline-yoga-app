@@ -9,28 +9,30 @@ import { OurVisionPage } from './our-vision-page-component/our-vision-page/our-v
 import { OurTeachersPage } from './our-teachers-page-component/our-teachers-page/our-teachers-page';
 import { TeacherPage } from './teacher-page-component/teacher-page/teacher-page';
 import { ContactUs } from './shared/contact-us-component/contact-us/contact-us';
+import { ResponsivePage } from './responsive-page/responsive-page';
 
 export const routes: Routes = [
 	{
 		path: '',
-		component: HomePageComponent
-	},	
+		component: ResponsivePage,
+		data: { page: 'home' },
+	},
 	{
 		path: 'classes/:id',
-		loadComponent: () =>
-			import('./classes-page-component/classes-page.component')
-				.then(m => m.ClassesPageComponent)				
+		component: ResponsivePage,
+		data: { page: 'classes' },
 	},
-	{
+	// {
 
-	path: 'yoga-class-page/:classID',
-				loadComponent: () =>
-					import('./yoga-class-page-component/yoga-class-page/yoga-class-page')
-						.then(m => m.YogaClassPage)},
-	{
-		path: 'selected-classes',
-		component: SelectedClasses
-	},
+	// 	path: 'yoga-class-page/:classID',
+	// 	loadComponent: () =>
+	// 		import('./yoga-class-page-component/yoga-class-page/yoga-class-page')
+	// 			.then(m => m.YogaClassPage)
+	// },
+	// {
+	// 	path: 'selected-classes',
+	// 	component: SelectedClasses
+	// },
 	{
 		path: 'teacher-subscribe-page',
 		component: TeacherSubscribePage

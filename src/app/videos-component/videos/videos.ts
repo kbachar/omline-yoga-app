@@ -1,11 +1,11 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { PageHeader } from "../../shared/page-header-component/page-header/page-header";
 import { ViewEditButton } from "../../shared/view-edit-button-component/view-edit-button/view-edit-button";
-import { YogaClassData, YogaClassesService } from '../../services/yoga-classes-service';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
+import { YogaClassesService } from '../../services/yoga-classes-service';
 
-type SortColumn = 'title' | 'yogaStyle' | 'difficulty' | 'classLength' | 'approved' | 'status';
+type SortColumn = 'title' | 'yogaStyle' | 'difficulty' | 'classLength' | 'teacherName' | 'approved' | 'status';
 type SortDirection = 'ascending' | 'descending';
 
 @Component({

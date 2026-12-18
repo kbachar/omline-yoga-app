@@ -1,0 +1,48 @@
+.mobile-yoga-class {
+    
+    display: flex;
+    flex-direction: column;
+}
+
+h1 {
+    width: 371px;
+    height: 22px;
+    font-family: 'Cinzel Decorative';
+    font-style: normal;
+    font-weight: 700;
+    font-size: 21px;
+    line-height: 20px;
+    letter-spacing: 0.04em;
+    text-transform: capitalize;
+    color: #101C50;
+}
+
+h2 {
+    height: 24px;
+    font-family: 'Cinzel Decorative';
+    font-style: normal;
+    font-weight: 700;
+    font-size: 21px;
+    line-height: 20px;
+    display: flex;
+    align-items: center;
+    letter-spacing: 0.04em;
+    text-transform: capitalize;
+    color: #101C50;
+}
+
+.class-data {
+    display: flex;
+}
+
+p {
+    width: 281px;
+    height: 238px;
+    font-family: 'Raleway';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    text-transform: capitalize;
+    color: #101C50;
+}

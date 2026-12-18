@@ -1,0 +1,12 @@
+@if (yogaClass(); as yogaClass) {
+<div class="mobile-yoga-class">
+    <app-video-player [videoId]="yogaClass.id" [Width]="300"></app-video-player>
+    <!-- <video src="{{yogaClass.videoLink}}"></video> -->
+    <h1>{{yogaClass.teacherName}}</h1>
+    <h2>{{yogaClass.title}}</h2>
+    <div class="class-data">
+
+    </div>
+    <p>{{yogaClass.description}}</p>
+</div>
+}

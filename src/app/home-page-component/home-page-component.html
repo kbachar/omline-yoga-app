@@ -11,7 +11,7 @@
 		</div>
 
 		<div class="yoga-styles-box">
-			@for (item of yogaStyles | async; track item.id) {
+			@for (item of yogaStyles$ | async; track item.id) {
 			@if (item.id != 'all' && item.id != 'beyond' && item.id != 'teachers' && item.id != 'events') {
 			<div class="yoga-style-item-with-image">
 				<img [src]="imageFor(item)" [id]="item.yogaImg" [alt]="item.title" tabindex="0"
@@ -30,7 +30,7 @@
 		<div class="line-separator"></div>
 
 		<div class="all-yoga-styles-box">
-			@for (item of yogaStyles | async; track item) {
+			@for (item of yogaStyles$ | async; track item) {
 			@if (item.id == 'all') {
 			<div class="all-yoga-style-item-with-image">
 				<img class="all-img" [src]="imageFor(item)" [id]="item.yogaImg" [alt]="item.title" tabindex="0"

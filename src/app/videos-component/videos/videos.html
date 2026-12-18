@@ -5,29 +5,38 @@
         <table>
             <thead>
                 <tr>
-                    <th scope="col" [attr.aria-sort]="sortColumn() === 'title' ? sortDirection() : 'none'"><button type="button" class="sort-button" (click)="sortBy('title')">title</button></th>
-                    <th scope="col" [attr.aria-sort]="sortColumn() === 'yogaStyle' ? sortDirection() : 'none'"><button type="button" class="sort-button" (click)="sortBy('yogaStyle')">yoga style</button></th>
-                    <th scope="col" [attr.aria-sort]="sortColumn() === 'difficulty' ? sortDirection() : 'none'"><button type="button" class="sort-button" (click)="sortBy('difficulty')">difficulty</button></th>
-                    <th scope="col" [attr.aria-sort]="sortColumn() === 'classLength' ? sortDirection() : 'none'"><button type="button" class="sort-button" (click)="sortBy('classLength')">duration</button></th>
-                    <th scope="col" [attr.aria-sort]="sortColumn() === 'approved' ? sortDirection() : 'none'"><button type="button" class="sort-button" (click)="sortBy('approved')">approved</button></th>
-                    <th scope="col" [attr.aria-sort]="sortColumn() === 'status' ? sortDirection() : 'none'"><button type="button" class="sort-button" (click)="sortBy('status')">status</button></th>
+                    <th scope="col" [attr.aria-sort]="sortColumn() === 'title' ? sortDirection() : 'none'"><button
+                            type="button" class="sort-button" (click)="sortBy('title')">title</button></th>
+                    <th scope="col" [attr.aria-sort]="sortColumn() === 'yogaStyle' ? sortDirection() : 'none'"><button
+                            type="button" class="sort-button" (click)="sortBy('yogaStyle')">yoga style</button></th>
+                    <th scope="col" [attr.aria-sort]="sortColumn() === 'difficulty' ? sortDirection() : 'none'"><button
+                            type="button" class="sort-button" (click)="sortBy('difficulty')">difficulty</button></th>
+                    <th scope="col" [attr.aria-sort]="sortColumn() === 'classLength' ? sortDirection() : 'none'"><button
+                            type="button" class="sort-button" (click)="sortBy('classLength')">duration</button></th>
+                    <th scope="col" [attr.aria-sort]="sortColumn() === 'teacherName' ? sortDirection() : 'none'"><button
+                            type="button" class="sort-button" (click)="sortBy('teacherName')">teacher Name</button></th>
+                    <th scope="col" [attr.aria-sort]="sortColumn() === 'approved' ? sortDirection() : 'none'"><button
+                            type="button" class="sort-button" (click)="sortBy('approved')">approved</button></th>
+                    <th scope="col" [attr.aria-sort]="sortColumn() === 'status' ? sortDirection() : 'none'"><button
+                            type="button" class="sort-button" (click)="sortBy('status')">status</button></th>
                     <th scope="col"></th>
                 </tr>
             </thead>
             <tbody>
                 @for (class of sortedClasses(); track class.id) {
-                    <tr [class.is-approved]="class.approved === true">
-                        <td>{{class.title}}</td>
-                        <td>{{class.yogaStyle}}</td>
-                        <td>{{class.difficulty}}</td>
-                        <td>{{class.classLength}}</td>
-                        <td>{{class.approved}}</td>
-                        <td>{{class.status}}</td>
+                <tr [class.is-approved]="class.approved === true">
+                    <td>{{class.title}}</td>
+                    <td>{{class.yogaStyle}}</td>
+                    <td>{{class.difficulty}}</td>
+                    <td>{{class.classLength}}</td>
+                    <td>{{class.teacherName}}</td>
+                    <td>{{class.approved}}</td>
+                    <td>{{class.status}}</td>
 
-                        <td>
-                            <app-view-edit-button (viewEditButtonClick)="onViewEditClick(class.id)"></app-view-edit-button>
-                        </td>
-                    </tr>
+                    <td>
+                        <app-view-edit-button (viewEditButtonClick)="onViewEditClick(class.id)"></app-view-edit-button>
+                    </td>
+                </tr>
                 }
             </tbody>
         </table>

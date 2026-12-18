@@ -1,6 +1,7 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { YogaClassData, YogaClassesService } from '../../services/yoga-classes-service';
+import { YogaClassData } from '../../shared/models/yoga-class-data';
+import { YogaClassesService } from '../../services/yoga-classes-service';
 import { yogaStyles } from '../../shared/yoga-class-details-component/yoga-class-details/yoga-styles-data';
 import { YogaClass } from "../../shared/yoga-class-component/yoga-class/yoga-class";
 import { Observable } from 'rxjs';

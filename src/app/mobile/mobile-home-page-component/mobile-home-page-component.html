@@ -1,0 +1,16 @@
+<div class="mobile-home">
+    <app-mobile-header-component></app-mobile-header-component>
+    <hr class="divider">
+    <div class="main">
+        <h1>Practice online Yoga Classes</h1>
+        <h2>Discover a world of high-quality yoga classes from around the globe.
+            practice at your own pace, wherever you are. </h2>
+    </div>
+
+    @for (yogaStyle of yogaStyles$ | async; track yogaStyle.id) {
+        <app-main-nav-card-component
+            [yogaStyle]="yogaStyle"
+            (headerClick)="activateRoute(yogaStyle.id)">
+        </app-main-nav-card-component>
+    }
+</div>

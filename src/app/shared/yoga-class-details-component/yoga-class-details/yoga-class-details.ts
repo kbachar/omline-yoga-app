@@ -26,7 +26,8 @@ const createEmptyYogaClass = (): YogaClassData => ({
   yogaStyle: '',
   approved: false,
   status: '',
-  errorMessage: ''
+  errorMessage: '',
+  thumbnailImageUrl: ''
 });
 
 @Component({
@@ -50,13 +51,16 @@ export class YogaClassDetails implements OnInit, OnDestroy {
   private readonly router = inject(Router);
   private readonly auth = inject(AuthService);
 
-  photoFile: File | null = null;
+  videoFile: File | null = null;
+  videoPreview = signal<string>('');
   photoPreview = signal<string>('');
+  photoFileName = signal('');
+  photoFile: File | null = null;
   headerText: string = '';
   isAdmin = this.auth.isAdmin();
 
   ngOnInit(): void {
-    this.photoPreview.set('');
+    this.videoPreview.set('');
     this.yogaClass$ = this.route.paramMap.pipe(
       map(params => params.get('classID') ?? undefined),
       switchMap((classId) =>
@@ -65,8 +69,15 @@ export class YogaClassDetails implements OnInit, OnDestroy {
       tap((yogaClass) => {
         //console.log(JSON.stringify(yogaClass))
         this.teacherId = yogaClass?.teacherId ?? this.auth.getUserID();
+        if (yogaClass?.thumbnailImageUrl) {
+          this.photoPreview.set(yogaClass.thumbnailImageUrl);
+          this.photoFileName.set(this.getFileNameFromUrl(yogaClass.thumbnailImageUrl));
+        } else {
+          this.photoPreview.set('');
+          this.photoFileName.set('');
+        }
         if (yogaClass?.videoLink) {
-          this.photoPreview.set(yogaClass?.videoLink)
+          this.videoPreview.set(yogaClass?.videoLink)
           this.isAdmin.then((isAdmin) => {
             if (isAdmin) {
               this.headerText = 'class to approve - ';
@@ -74,12 +85,10 @@ export class YogaClassDetails implements OnInit, OnDestroy {
             }
             else
               this.headerText = 'class page - ';
-              console.log('filterOption is - ' + JSON.stringify(yogaClass.classLength))
-
           });
         }
         else {
-          this.photoPreview.set('')
+          this.videoPreview.set('')
           this.headerText = 'upload class '
         }
       })
@@ -91,7 +100,7 @@ export class YogaClassDetails implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.revokePhotoPreviewUrl();
+    this.revokeVideoPreviewUrl();
   }
 
   errorMessageChanged(message: string, yogaClass: YogaClassData) {
@@ -130,9 +139,32 @@ export class YogaClassDetails implements OnInit, OnDestroy {
       return;
     }
 
-    this.revokePhotoPreviewUrl();
+    this.revokeVideoPreviewUrl();
+    this.videoFile = file;
+    this.videoPreview.set(URL.createObjectURL(file));
+  }
+
+  onSelectImage(event: Event) {
+    const input = event.target as HTMLInputElement;
+
+    if (!input.files || input.files.length === 0) {
+      return;
+    }
+
+    const file = input.files[0];
+
+    if (!file.type.startsWith('image/')) {
+      alert('Please select an image');
+      input.value = '';
+      return;
+    }
+
+    //this.revokeVideoPreviewUrl();
     this.photoFile = file;
+    this.photoFileName.set(file.name);
     this.photoPreview.set(URL.createObjectURL(file));
+    console.log(JSON.stringify(file))
+
   }
 
   async save(yogaClass: YogaClassData) {
@@ -140,12 +172,16 @@ export class YogaClassDetails implements OnInit, OnDestroy {
     yogaClass.teacherId = this.teacherId;
     yogaClass.createDate = new Date();
     const isAdmin = await this.isAdmin;
-    if (isAdmin && yogaClass.approved == false && yogaClass.errorMessage.length > 0)
-      yogaClass.status = 'see remarks';
+    if (isAdmin) {
+      if (yogaClass.approved) 
+        yogaClass.status = 'approved';
+      else if (yogaClass.errorMessage.length > 0)
+        yogaClass.status = 'see remarks';
+    }
     else if (!isAdmin && yogaClass.id == '')
       yogaClass.status = 'waiting for approval'
 
-    await this.yogaService.saveClass(yogaClass, this.photoFile);
+    await this.yogaService.saveClass(yogaClass, this.videoFile, this.photoFile);
     this.resetYogaClassForm();
     this.isSaveModalOpen.set(false);
 
@@ -208,14 +244,26 @@ export class YogaClassDetails implements OnInit, OnDestroy {
 
   private resetYogaClassForm(): void {
     this.yogaClass$ = of(createEmptyYogaClass());
+    this.videoFile = null;
+    this.revokeVideoPreviewUrl();
+    this.videoPreview.set('');
     this.photoFile = null;
-    this.revokePhotoPreviewUrl();
     this.photoPreview.set('');
+    this.photoFileName.set('');
     this.headerText = 'upload class ';
   }
 
-  private revokePhotoPreviewUrl(): void {
-    const previewUrl = this.photoPreview();
+  private getFileNameFromUrl(url: string): string {
+    const encodedPath = new URL(url).pathname.split('/o/')[1];
+    if (!encodedPath) {
+      return 'thumbnail image';
+    }
+
+    return decodeURIComponent(encodedPath).split('/').pop() || 'thumbnail image';
+  }
+
+  private revokeVideoPreviewUrl(): void {
+    const previewUrl = this.videoPreview();
     if (previewUrl.startsWith('blob:')) {
       URL.revokeObjectURL(previewUrl);
     }

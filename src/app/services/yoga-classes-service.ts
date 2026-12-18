@@ -2,22 +2,61 @@ import { Injectable, EnvironmentInjector, inject, runInInjectionContext } from '
 import { Firestore, collection, deleteDoc, doc, getDocs, query, setDoc, where } from '@angular/fire/firestore';
 import { Storage, deleteObject, getDownloadURL, listAll, ref, uploadBytes } from '@angular/fire/storage';
 import { Observable, firstValueFrom, from, map, merge, of, shareReplay, switchMap, tap } from 'rxjs';
-import { YogaClassData } from '../shared/yoga-class-data';
-import { yogaStyles } from '../shared/yoga-class-details-component/yoga-class-details/yoga-styles-data';
-import { YogaTeacher } from '../shared/yoga-teacher-data';
-import { LetterData } from '../shared/letter-data';
-import { TeacherInvite } from '../shared/teacher-invite-data';
-import { AuthService } from './auth-service';
-import { YogaStyleDescription } from '../shared/yoga-style-description-data';
-import { EmailData } from '../shared/email-data';
-import { FilterChange } from '../shared/filter-change-data';
+import { YogaClassData } from '../shared/models/yoga-class-data';
+import { mobileYogaStyles, yogaStyles } from '../shared/models/yoga-styles-data';
+import { YogaTeacher } from '../shared/models/yoga-teacher-data';
+import { LetterData } from '../shared/models/letter-data';
+import { TeacherInvite } from '../shared/models/teacher-invite-data';
+import { YogaClassesAuthService } from './yoga-classes-auth-service';
+import { YogaStyleDescription } from '../shared/models/yoga-style-description-data';
+import { EmailData } from '../shared/models/email-data';
+import { FilterChange } from '../shared/models/filter-change-data';
+import { MobileYogaStyleDescription } from '../shared/models/mobile-yoga-style-description';
 
 export type { YogaClassData };
 
 
 
 type YogaStyleId = (typeof yogaStyles)[number] | 'all';
+type MobileYogaStyleId = (typeof mobileYogaStyles)[number] | 'all';
 
+const MOBILE_STYLE_THEME: Record<MobileYogaStyleId, MobileYogaStyleDescription> = {
+  hatha: {
+    id: 'hatha',
+    title: 'Yoga',
+    description: 'a Gentle and traditional yoga practice focused on postures, breathing, and relaxation.',
+    mobileYogaImg: '/assets/images/mobile-hatha1.png',
+    backgroundColor: '#4998E3',
+  },
+  vinyasa: {
+    id: 'vinyasa',
+    title: 'Yoga',
+    description: 'A dynamic flow of movements synchronized with the breath..',
+    mobileYogaImg: '/assets/images/mobile-vinyasa.png',
+    backgroundColor: '#175B94',
+  },
+  ashtanga: {
+    id: 'ashtanga',
+    title: 'Yoga',
+    description: 'A structured and energetic yoga practice based on fixed sequences of postures.',
+    mobileYogaImg: '/assets/images/mobile-ashtanga.png',
+    backgroundColor: '#34347A',
+  },
+  all: {
+    id: 'all',
+    title: 'Yoga Classes',
+    description: 'Welcome to all our yoga styles classes in one place',
+    mobileYogaImg: '/assets/images/mobile-all1.png',
+    backgroundColor: '#1F3F95',
+  },
+  beyond: {
+    id: 'beyond',
+    title: 'Practice',
+    description: 'links to yoga philosophy history, and enriching knowledge',
+    mobileYogaImg: '/assets/images/mobile-beyond.png',
+    backgroundColor: '#8978DB',
+  }
+}
 const STYLE_THEME: Record<YogaStyleId, YogaStyleDescription> = {
   hatha: {
     id: 'hatha',
@@ -30,7 +69,7 @@ const STYLE_THEME: Record<YogaStyleId, YogaStyleDescription> = {
     headerBackgroundColor: '#4998E3',
     classesBodyBackgroundColor: '#D1E4F5',
     defaultSrc: '/assets/images/hatha-main1.png',
-    hoverSrc: '/assets/images/hatha-main2.png'
+    hoverSrc: '/assets/images/hatha-main2.png',
   },
   vinyasa: {
     id: 'vinyasa',
@@ -43,7 +82,7 @@ const STYLE_THEME: Record<YogaStyleId, YogaStyleDescription> = {
     headerBackgroundColor: '#175B94',
     classesBodyBackgroundColor: '#D1E4F5',
     defaultSrc: '/assets/images/vinyasa-main1.png',
-    hoverSrc: '/assets/images/vinyasa-main2.png'
+    hoverSrc: '/assets/images/vinyasa-main2.png',
   },
   ashtanga: {
     id: 'ashtanga',
@@ -56,7 +95,7 @@ const STYLE_THEME: Record<YogaStyleId, YogaStyleDescription> = {
     headerBackgroundColor: '#34347A',
     classesBodyBackgroundColor: '#D1E4F5',
     defaultSrc: '/assets/images/ashtanga-main1.png',
-    hoverSrc: '/assets/images/ashtanga-main2.png'
+    hoverSrc: '/assets/images/ashtanga-main2.png',
   },
   all: {
     id: 'all',
@@ -69,7 +108,7 @@ const STYLE_THEME: Record<YogaStyleId, YogaStyleDescription> = {
     headerBackgroundColor: '#1F3F95',
     classesBodyBackgroundColor: '#D1E4F5',
     defaultSrc: '/assets/images/all-main1.png',
-    hoverSrc: '/assets/images/all-main2.png'
+    hoverSrc: '/assets/images/all-main2.png',
   },
   teachers: {
     id: 'teachers',
@@ -82,7 +121,7 @@ const STYLE_THEME: Record<YogaStyleId, YogaStyleDescription> = {
     headerBackgroundColor: '#2D85BF',
     classesBodyBackgroundColor: '#96C2DD',
     defaultSrc: '',
-    hoverSrc: ''
+    hoverSrc: '',
   },
   beyond: {
     id: 'beyond',
@@ -92,10 +131,10 @@ const STYLE_THEME: Record<YogaStyleId, YogaStyleDescription> = {
     yogaImg: '/assets/images/beyond1.png',
     yogaImgHover: '/assets/images/beyond2.png',
     headerBackgroundImage: "url('/assets/images/beyond-background.png')",
-    headerBackgroundColor: '#8978DB', 
+    headerBackgroundColor: '#8978DB',
     classesBodyBackgroundColor: '#DEE8F2',
     defaultSrc: '/assets/images/beyond-main1.png',
-    hoverSrc: '/assets/images/beyond-main2.png'
+    hoverSrc: '/assets/images/beyond-main2.png',
   },
   events: {
     id: 'events',
@@ -108,7 +147,7 @@ const STYLE_THEME: Record<YogaStyleId, YogaStyleDescription> = {
     headerBackgroundColor: '#A3AADF',
     classesBodyBackgroundColor: '#FFFBFB',
     defaultSrc: '',
-    hoverSrc: ''
+    hoverSrc: '',
   }
 };
 
@@ -122,7 +161,8 @@ const EMPTY_YOGA_CLASS: YogaClassData = {
   yogaStyle: '',
   approved: false,
   status: '',
-  errorMessage: ''
+  errorMessage: '',
+  thumbnailImageUrl: ''
 };
 
 @Injectable({
@@ -130,7 +170,7 @@ const EMPTY_YOGA_CLASS: YogaClassData = {
 })
 
 export class YogaClassesService {
-  
+
   private yogaStyles$?: Observable<YogaStyleDescription[]>;
   private yogaClasses$?: Observable<YogaClassData[]>;
   private yogaTeachers$?: Observable<YogaTeacher[]>;
@@ -139,7 +179,7 @@ export class YogaClassesService {
   private readonly firestore = inject(Firestore);
   private readonly storage = inject(Storage);
   private readonly injector = inject(EnvironmentInjector);
-  private authService = inject(AuthService);
+  private authService = inject(YogaClassesAuthService);
   private selectedClassesIds: string[] = [];
 
   constructor() {
@@ -149,11 +189,11 @@ export class YogaClassesService {
   setSelectedClasses(classesIds: string[]) {
     this.selectedClassesIds = classesIds;
   }
-  
+
   getSelectedClasses(): string[] {
     return this.selectedClassesIds;
   }
-  
+
   getYogaStyles(): Observable<YogaStyleDescription[]> {
     if (this.yogaStyles$) {
       return this.yogaStyles$;
@@ -161,6 +201,10 @@ export class YogaClassesService {
 
     this.yogaStyles$ = of(Object.values(STYLE_THEME));
     return this.yogaStyles$;
+  }
+
+  getMobileYogaStyles(): Observable<MobileYogaStyleDescription[]> {
+    return of(Object.values(MOBILE_STYLE_THEME));
   }
 
   getYogaStyle(id: string | null): Observable<YogaStyleDescription> {
@@ -183,7 +227,9 @@ export class YogaClassesService {
             classesBodyBackgroundColor: theme.classesBodyBackgroundColor,
             headerBackgroundColor: theme.headerBackgroundColor,
             defaultSrc: theme.defaultSrc,
-            hoverSrc: theme.hoverSrc
+            hoverSrc: theme.hoverSrc,
+            mobileYogaImg: '/assets/images/mobile-hatha1.png',
+            mobileYogaImgHover: '/assets/images/mobile-hatha2.png'
           };
         }
 
@@ -210,7 +256,6 @@ export class YogaClassesService {
           const data = doc.data() as Partial<YogaClassData>;
           const timestamp = (data as { createDate?: Date | { toDate: () => Date } }).createDate;
           const createDate = timestamp instanceof Date ? timestamp : timestamp?.toDate().toDateString();
-          //console.log('createDate - ', createDate);
           const theme = STYLE_THEME[(data.yogaStyle?.toLowerCase() as YogaStyleId)];
           return {
             id: data.id ?? doc.id,
@@ -220,6 +265,7 @@ export class YogaClassesService {
             description: data.description,
             difficulty: data.difficulty,
             videoLink: data.videoLink,
+            thumbnailImageUrl: data.thumbnailImageUrl ?? '',
             yogaStyle: data.yogaStyle,
             approved: data.approved,
             status: data.status ?? '',
@@ -256,10 +302,11 @@ export class YogaClassesService {
   getClassesByTeacherID(teacherID: string | undefined): Observable<YogaClassData[]> {
     return this.getClasses().pipe(
       map((classes) =>
-        classes.filter((yogaClass) => yogaClass.teacherId === teacherID)
+        classes.filter((yogaClass) => yogaClass.teacherId === teacherID && yogaClass.approved)
       )
     );
   }
+  
 
   getClassByID(classId: string | undefined): Observable<YogaClassData | undefined> {
 
@@ -327,7 +374,16 @@ export class YogaClassesService {
     );
   }
 
-  async saveClass(yogaClass: YogaClassData, videoFile?: File | null): Promise<void> {
+  async saveClass(yogaClass: YogaClassData, videoFile?: File | null, thumbnailFile?: File | null): Promise<void> {
+
+    console.log('Selected image:', {
+      name: thumbnailFile?.name,
+      size: thumbnailFile?.size,
+      type: thumbnailFile?.type
+    });
+    
+    console.log('yogaClass.videoLink:' + yogaClass.videoLink);
+    console.log('yogaClass.thumbnailImageUrl:' + yogaClass.thumbnailImageUrl);
 
     const videoDocRef = yogaClass.id
       ? doc(this.firestore, `videos/${yogaClass.id}`)
@@ -335,12 +391,17 @@ export class YogaClassesService {
 
     const videoId = videoDocRef.id;
 
-    if (yogaClass.videoLink == '') {
-      const videoRef = ref(this.storage, `class-videos/${yogaClass.title}-${videoId}`);
-      if (videoFile) {
-        await uploadBytes(videoRef, videoFile);
-        yogaClass.videoLink = await getDownloadURL(videoRef);
-      }
+    if (yogaClass.videoLink == '' && videoFile) {
+      const videoRef = ref(this.storage, `class-videos/${videoId}/${yogaClass.title}`);
+      await uploadBytes(videoRef, videoFile);
+      yogaClass.videoLink = await getDownloadURL(videoRef);
+    }
+
+    if (yogaClass.thumbnailImageUrl == undefined && thumbnailFile) {
+      const thumbnailRef = ref(this.storage, `class-videos/${videoId}/${thumbnailFile.name}`);
+      console.log('thumbnailRef - ' + JSON.stringify(thumbnailRef))
+      await uploadBytes(thumbnailRef, thumbnailFile);
+      yogaClass.thumbnailImageUrl = await getDownloadURL(thumbnailRef);
     }
 
     await setDoc(videoDocRef, {
@@ -378,7 +439,7 @@ export class YogaClassesService {
   }
 
   getAllTeachers(): Observable<YogaTeacher[]> {
-  if (this.yogaTeachers$) {
+    if (this.yogaTeachers$) {
       return this.yogaTeachers$;
     }
 
@@ -497,7 +558,7 @@ export class YogaClassesService {
               email: teacher.email ?? ''
             }))
             .filter((teacher) => teacher.name && teacher.email)
-          )
+        )
       );
     }
     if (recipientType === 'invited teachers') {

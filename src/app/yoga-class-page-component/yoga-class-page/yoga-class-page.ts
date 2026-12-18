@@ -1,13 +1,13 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Observable, of, switchMap } from 'rxjs';
-import { YogaClassesService } from '../../services/yoga-classes-service';
 import { YogaClassData } from '../../shared/yoga-class-data';
 import { AsyncPipe } from '@angular/common';
 import { MainHeader } from '../../shared/main-header-component/main-header/main-header';
 import { ClassesNavbar } from '../../shared/classes-navbar-component/classes-navbar/classes-navbar';
 import { YogaClass } from '../../shared/yoga-class-component/yoga-class/yoga-class';
-import { VideoPlayer } from '../../shared/video-player-component/video-player/video-player';
+import { VideoPlayer } from '../../shared/video-player-component/video-player';
+import { YogaClassesService } from '../../services/yoga-classes-service';
 
 @Component({
   selector: 'app-yoga-class-page',

@@ -35,6 +35,7 @@ export class ClassesDisplay {
   protected addSelectedClass(yogaClass: YogaClassData): void {
     const selectedClasses = this.selectedClasses();
     const isAlreadySelected = selectedClasses.some((selected) => selected.id === yogaClass.id);
+    console.log('isAlreadySelected' + !isAlreadySelected)
     this.selectedClassChanged.emit({
       yogaClass,
       checked: !isAlreadySelected,

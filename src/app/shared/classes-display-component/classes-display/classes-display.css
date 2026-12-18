@@ -27,6 +27,10 @@
   gap: 10px;
 }
 
+.yoga-class-meta > img {
+  border-radius: 10px;
+}
+
 .buttons-container {
   display: flex;
   gap: 25px;

@@ -4,7 +4,8 @@ import { ClassesNavbar } from '../../shared/classes-navbar-component/classes-nav
 import { Observable, map, tap, switchMap, shareReplay } from 'rxjs';
 import { YogaTeacher } from '../../shared/yoga-teacher-data';
 import { ActivatedRoute, Router } from '@angular/router';
-import { YogaClassData, YogaClassesService } from '../../services/yoga-classes-service';
+import { YogaClassData } from '../../shared/models/yoga-class-data';
+import { YogaClassesService } from '../../services/yoga-classes-service';
 import { AsyncPipe } from '@angular/common';
 import { MainFilter } from '../../shared/main-filter-component/main-filter/main-filter';
 import { ClassesDisplay } from '../../shared/classes-display-component/classes-display/classes-display';

@@ -1,0 +1,7 @@
+video {
+  border-radius: 10px;
+}
+
+video::-webkit-media-controls-overflow-button {
+  display: none;
+}

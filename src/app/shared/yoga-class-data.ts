@@ -13,4 +13,5 @@ export interface YogaClassData {
   createDate?: Date;
   status: string;
   errorMessage: string;
+  thumbnailImageUrl: string;
 }

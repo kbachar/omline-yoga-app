@@ -1,0 +1,9 @@
+@if (error()) {
+<p role="alert">{{ error() }}</p>
+}
+
+@if (videoUrl()) {
+<video [src]="videoUrl()" [style.width.px]="Width()"
+controls controlsList="nodownload noremoteplayback" disablePictureInPicture preload="metadata"
+  (contextmenu)="$event.preventDefault()"></video>
+}

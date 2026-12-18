@@ -64,13 +64,20 @@ video {
     margin-left: 20PX;
 }
 
-.class-container>img {
-    position: relative;
+.class-thumbnail {
+    width: 178px;
+    height: 100px;
+    margin-left: 20px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.class-container > .edit-image {
     cursor: pointer;
     width: 109px;
     height: 28px;
     margin-left: auto;
     align-self: flex-start;
     flex-shrink: 0;
-
 }

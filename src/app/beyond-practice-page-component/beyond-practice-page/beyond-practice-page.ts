@@ -3,11 +3,11 @@ import { yogaStyles } from '../../shared/yoga-class-details-component/yoga-class
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { YogaStyleDescription } from '../../shared/yoga-style-description-data';
-import { YogaClassesService } from '../../services/yoga-classes-service';
 import { AsyncPipe } from '@angular/common';
 import { MainHeader } from '../../shared/main-header-component/main-header/main-header';
 import { ClassesNavbar } from '../../shared/classes-navbar-component/classes-navbar/classes-navbar';
 import { HeaderPageComponent } from '../../header-page-component/header-page-component/header-page-component';
+import { YogaClassesService } from '../../services/yoga-classes-service';
 
 type YogaStyleId = (typeof yogaStyles)[number] | 'beyond';
 

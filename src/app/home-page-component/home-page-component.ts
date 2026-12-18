@@ -1,9 +1,10 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { YogaClassesService } from '../services/yoga-classes-service';
 import { YogaStyleDescription } from '../shared/yoga-style-description-data';
 import { AsyncPipe } from '@angular/common';
 import { MainHeader } from '../shared/main-header-component/main-header/main-header';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-home-page-component',
@@ -12,14 +13,17 @@ import { MainHeader } from '../shared/main-header-component/main-header/main-hea
   styleUrl: './home-page-component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class HomePageComponent {
+export class HomePageComponent implements OnInit {
   private readonly router = inject(Router);
   private yogaService = inject(YogaClassesService);
+  yogaStyles$!: Observable<YogaStyleDescription[]>;
 
   protected readonly hoveredStyleId = signal<YogaStyleDescription['id'] | null>(null);
   protected readonly allYogaHovered = signal(false);
 
-  yogaStyles = this.yogaService.getYogaStyles();
+  ngOnInit(): void {
+    this.yogaStyles$ = this.yogaService.getYogaStyles();
+  }
 
   protected setHoveredStyle(id: string): void {
     this.hoveredStyleId.set(id || null);

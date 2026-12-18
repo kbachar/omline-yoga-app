@@ -1,0 +1,14 @@
+@if (yogaStyle(); as style) {
+<div class="mobile-nav-card" [style.background]="style.backgroundColor">
+    <img [src]="style.mobileYogaImg">
+    <button
+        type="button"
+        class="header"
+        [attr.aria-label]="'Open ' + style.title"
+        (click)="headerClick.emit()">
+        <span class="header-title-primary">{{ style.id }}</span>
+        <span class="header-title-secondary">{{ style.title }}</span>
+    </button>
+    <p>{{ style.description }}</p>
+</div>
+}

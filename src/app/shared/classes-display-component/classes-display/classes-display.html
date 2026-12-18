@@ -2,10 +2,11 @@
 <div class="yoga-classes">
   @for (classItem of classes; track classItem.id) {
   <div class="yoga-class-meta" [class.is-selected]="isClassSelected(classItem)">
-    <video class="yoga-class-img" [src]="classItem.videoLink" preload="metadata"
+    <img [src]="classItem.thumbnailImageUrl">
+    <!-- <video class="yoga-class-img" [src]="classItem.videoLink" preload="metadata"
       controlsList="nodownload noremoteplayback" disablePictureInPicture
-      (contextmenu)="$event.preventDefault()"></video>
-    <app-yoga-class [classData]="classItem" [descriptionWidth]="361" [descriptionHeight]="80" [showClassLength]="false"
+      (contextmenu)="$event.preventDefault()"></video> -->
+      <app-yoga-class [classData]="classItem" [descriptionWidth]="361" [descriptionHeight]="80" [showClassLength]="false"
       [showTeacherName]="showTeacherName()" [descriptionHeight]="descriptionHeight()"
       [showClassLength]="showClassLength()" [showMainTime]="showMainTime()"></app-yoga-class>
     <div class="buttons-container">

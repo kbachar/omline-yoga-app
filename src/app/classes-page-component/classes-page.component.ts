@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { YogaClassesService } from '../services/yoga-classes-service';
 import { YogaClassData } from '../shared/yoga-class-data';
 import { Observable, map, switchMap, tap } from 'rxjs';
 import { YogaStyleDescription } from '../shared/yoga-style-description-data';
@@ -12,6 +11,7 @@ import { HeaderPageComponent } from '../header-page-component/header-page-compon
 import { MainFilter } from '../shared/main-filter-component/main-filter/main-filter';
 import { ClassesDisplay } from '../shared/classes-display-component/classes-display/classes-display';
 import { MessageComponent } from '../shared/message-component-component/message-component/message-component';
+import { YogaClassesService } from '../services/yoga-classes-service';
 
 
 @Component({
@@ -80,11 +80,10 @@ export class ClassesPageComponent implements OnInit {
   }
 
   selectedClassChanged(change: { yogaClass: YogaClassData; checked: boolean }): void {
-    let selectedClassesIds = this.yogaService.getSelectedClasses();
-    if (change.checked)
-      selectedClassesIds.push(change.yogaClass.id);
-    else
-      selectedClassesIds = selectedClassesIds.filter(c => c == change.yogaClass.id);
+    const currentIds = this.yogaService.getSelectedClasses();
+    const selectedClassesIds = change.checked
+      ? [...new Set([...currentIds, change.yogaClass.id])]
+      : currentIds.filter(id => id !== change.yogaClass.id);
 
     this.yogaService.setSelectedClasses(selectedClassesIds);
     this.selectedClasses$ = this.yogaService.getClassByIDs(selectedClassesIds);
@@ -92,8 +91,6 @@ export class ClassesPageComponent implements OnInit {
 
   clearSelectedClasses(): void {
     this.isDeleteModalOpen.set(true);
-
-
   }
 
   async removeSelectedClass(selectedClass: YogaClassData) {
