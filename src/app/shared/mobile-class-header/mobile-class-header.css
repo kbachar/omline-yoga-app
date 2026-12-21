@@ -1,0 +1,47 @@
+.container {
+    box-sizing: border-box;
+    align-items: center;
+    height: auto;
+    min-height: 0;
+}
+
+.title {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 7px 36px;
+    width: 318px;
+    height: 39px;
+    border: 1px solid #F6EEDB;
+    border-radius: 8px;
+    gap: 10px;
+}
+
+h1 {
+    font-family: 'Cinzel Decorative';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 25px;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    text-transform: capitalize;
+    color: #FFF8E6;
+    background: transparent;
+}
+
+p {
+    font-family: 'Montserrat';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 30px;
+    text-align: center;
+    letter-spacing: 0.02em;
+    text-transform: capitalize;
+    color: #F6EEDB;
+    width: 318px;
+}

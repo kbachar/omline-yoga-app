@@ -1,4 +1,8 @@
 .mobile-header {
-    height: 124px;
-    background: #0B133A;    
+    height: 100%;
+    background: #0B133A;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }

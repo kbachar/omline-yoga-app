@@ -1,12 +1,21 @@
 @if (yogaClass(); as yogaClass) {
 <div class="mobile-yoga-class">
-    <app-video-player [videoId]="yogaClass.id" [Width]="300"></app-video-player>
-    <!-- <video src="{{yogaClass.videoLink}}"></video> -->
+    @if (startVideo() == true) {
+    <app-video-player [videoId]="yogaClass.id" [startLoading]="startVideo()" [Width]="300"></app-video-player>
+    }
+    @else {
+    <img [src]="yogaClass.thumbnailImageUrl">
+    }
     <h1>{{yogaClass.teacherName}}</h1>
     <h2>{{yogaClass.title}}</h2>
-    <div class="class-data">
+    <div class="style-description">
+        <div class="yoga-style-color" [style.background-color]="yogaClass.yogaStyleColor"></div>
+        <div class="class-data">
+            {{yogaClass.yogaStyle}} - {{yogaClass.difficulty}} - {{yogaClass.classLength}} min
 
+        </div>
     </div>
     <p>{{yogaClass.description}}</p>
+    <button (click)="play(yogaClass)">play</button>
 </div>
 }

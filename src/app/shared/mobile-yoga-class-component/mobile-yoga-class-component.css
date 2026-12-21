@@ -1,12 +1,19 @@
 .mobile-yoga-class {
-    
     display: flex;
     flex-direction: column;
+    background: #DAE0F2;
+    align-items: flex-start;
+    padding-top: 10px;
+    gap: 10px;
+}
+
+img {
+    border-radius: 10px;
+    width: 308px;
+    height: 180px;
 }
 
 h1 {
-    width: 371px;
-    height: 22px;
     font-family: 'Cinzel Decorative';
     font-style: normal;
     font-weight: 700;
@@ -15,29 +22,52 @@ h1 {
     letter-spacing: 0.04em;
     text-transform: capitalize;
     color: #101C50;
+    margin: 0;
 }
 
 h2 {
-    height: 24px;
-    font-family: 'Cinzel Decorative';
+    font-family: 'Raleway';
     font-style: normal;
-    font-weight: 700;
-    font-size: 21px;
+    font-weight: 600;
+    font-size: 14px;
     line-height: 20px;
     display: flex;
     align-items: center;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.02em;
     text-transform: capitalize;
     color: #101C50;
+    margin: 0;
+}
+
+.style-description {
+    display: flex;
+    align-items: center;
 }
 
 .class-data {
     display: flex;
+    font-family: 'Montserrat';
+    font-style: italic;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 20px;
+    letter-spacing: 0.02em;
+    text-transform: capitalize;
+    color: #101C50;
+    margin-left: 10px;
+}
+
+.yoga-style-color {
+    width: 25px;
+    height: 11px;
+    background: #7183D7;
+    border-radius: 2px;
 }
 
 p {
     width: 281px;
-    height: 238px;
+    height: 100px;
+    overflow-y: auto;
     font-family: 'Raleway';
     font-style: normal;
     font-weight: 400;
@@ -45,4 +75,52 @@ p {
     line-height: 20px;
     text-transform: capitalize;
     color: #101C50;
+}
+
+p::-webkit-scrollbar {
+    width: 8px;
+}
+
+p::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+p::-webkit-scrollbar-thumb {
+    background: #c7cccf;
+    border-radius: 999px;
+}
+
+p::-webkit-scrollbar-thumb:hover {
+    background: #989ba7;
+}
+
+button {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 2px 10px;
+    gap: 10px;
+    border: 1px solid #243376;
+    border-radius: 5px;
+    background: #96C2DD;
+    height: 25px;
+    font-family: 'Montserrat';
+    font-style: normal;
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 25px;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    text-transform: capitalize;
+    color: #243376;
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+    background: #D1E4F5;
+    width: 140px;
+    height: 31px;
+    cursor: pointer;
 }

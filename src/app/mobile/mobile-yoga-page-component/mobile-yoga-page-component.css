@@ -1,8 +1,8 @@
-.mobile-yoga-page {
-    padding-top: 20px;
-    background: #DAE0F2;
+.container {
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     align-items: center;
-    min-height: 1080px;
+    background: #DAE0F2;
 }
+

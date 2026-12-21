@@ -27,6 +27,7 @@ const MOBILE_STYLE_THEME: Record<MobileYogaStyleId, MobileYogaStyleDescription> 
     description: 'a Gentle and traditional yoga practice focused on postures, breathing, and relaxation.',
     mobileYogaImg: '/assets/images/mobile-hatha1.png',
     backgroundColor: '#4998E3',
+    innerDescription: 'hatha yoga is a fundamental, generally slow-paced style of yoga that focuses on aligning the body and mind through physical postures (asanas), breathing techniques (pranayama), and meditation. It balances "sun" (ha) and "moon" (tha) energies to increase strength, flexibility, and relaxation. It is highly accessible, making it excellent for beginners.',
   },
   vinyasa: {
     id: 'vinyasa',
@@ -34,6 +35,7 @@ const MOBILE_STYLE_THEME: Record<MobileYogaStyleId, MobileYogaStyleDescription> 
     description: 'A dynamic flow of movements synchronized with the breath..',
     mobileYogaImg: '/assets/images/mobile-vinyasa.png',
     backgroundColor: '#175B94',
+    innerDescription: 'vinyasa yoga is a dynamic, fluid style that links postures (asanas) together with breath, often called "flow" yoga. It focuses on moving between poses using inhales and exhales, creating a moving meditation that increases heat and strengthens the body, rather than holding static poses',
   },
   ashtanga: {
     id: 'ashtanga',
@@ -41,6 +43,7 @@ const MOBILE_STYLE_THEME: Record<MobileYogaStyleId, MobileYogaStyleDescription> 
     description: 'A structured and energetic yoga practice based on fixed sequences of postures.',
     mobileYogaImg: '/assets/images/mobile-ashtanga.png',
     backgroundColor: '#34347A',
+    innerDescription: 'The foundation of most modern yoga practices. It is typically practiced at a slower pace, focusing on physical postures (asanas) and breathing techniques. It’s perfect for beginners or those looking to find balance and relaxation.',
   },
   all: {
     id: 'all',
@@ -48,6 +51,7 @@ const MOBILE_STYLE_THEME: Record<MobileYogaStyleId, MobileYogaStyleDescription> 
     description: 'Welcome to all our yoga styles classes in one place',
     mobileYogaImg: '/assets/images/mobile-all1.png',
     backgroundColor: '#1F3F95',
+    innerDescription: 'Select videos from different yoga styles. Filter videos with style, difficulty and duration. Select several videos to choose from selected videos tab.',
   },
   beyond: {
     id: 'beyond',
@@ -55,6 +59,7 @@ const MOBILE_STYLE_THEME: Record<MobileYogaStyleId, MobileYogaStyleDescription> 
     description: 'links to yoga philosophy history, and enriching knowledge',
     mobileYogaImg: '/assets/images/mobile-beyond.png',
     backgroundColor: '#8978DB',
+    innerDescription: 'Dive deeper and explore timeless, worldwide wisdom gathered here for you from across the web. Enrich your knowledge and spirit by linking to the philosophy of yoga, its history, and profound wisdom. Discover curated insights that bring a wider meaning to your practice.',
   }
 }
 const STYLE_THEME: Record<YogaStyleId, YogaStyleDescription> = {
@@ -207,6 +212,18 @@ export class YogaClassesService {
     return of(Object.values(MOBILE_STYLE_THEME));
   }
 
+  getMobileYogaStyle(id: string): Observable<MobileYogaStyleDescription> {
+    return this.getMobileYogaStyles().pipe(
+      map(styles => {
+        const style = styles.find(item => item.id === id.toLowerCase());
+        if (!style) {
+          throw new Error(`Unknown mobile yoga style: ${id}`);
+        }
+        return style;
+      })
+    );
+  }
+
   getYogaStyle(id: string | null): Observable<YogaStyleDescription> {
     //console.log('page - ' + id )
     const styleId = (id ?? 'all').toLowerCase();
@@ -306,7 +323,7 @@ export class YogaClassesService {
       )
     );
   }
-  
+
 
   getClassByID(classId: string | undefined): Observable<YogaClassData | undefined> {
 
@@ -381,7 +398,7 @@ export class YogaClassesService {
       size: thumbnailFile?.size,
       type: thumbnailFile?.type
     });
-    
+
     console.log('yogaClass.videoLink:' + yogaClass.videoLink);
     console.log('yogaClass.thumbnailImageUrl:' + yogaClass.thumbnailImageUrl);
 

@@ -4,4 +4,5 @@ export interface MobileYogaStyleDescription {
     description: string;
     mobileYogaImg: string;
     backgroundColor: string;
+    innerDescription: string;
 }

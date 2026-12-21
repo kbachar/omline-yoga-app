@@ -12,6 +12,7 @@ import { VideoPlaybackService } from '../../services/video-playback-service';
 export class VideoPlayer implements OnInit {
   readonly videoId = input.required<string>();
   readonly Width = input<number>(835);
+  readonly startLoading = input(true);
 
   readonly videoUrl = signal('');
   readonly loading = signal(false);
@@ -21,7 +22,11 @@ export class VideoPlayer implements OnInit {
 
   ngOnInit(): void {
     if (this.loading()) return;
+    if (this.startLoading()) this.loadVideo();
 
+  }
+
+  loadVideo() {
     this.loading.set(true);
     this.error.set('');
 

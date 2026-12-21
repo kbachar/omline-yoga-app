@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, signal } from '@angular/core';
 import { VideoPlayer } from '../video-player-component/video-player';
 import { YogaClassData } from '../yoga-class-data';
 
@@ -10,5 +10,11 @@ import { YogaClassData } from '../yoga-class-data';
 })
 export class MobileYogaClassComponent {
   readonly yogaClass = input<YogaClassData>();
+  startVideo = signal(false);
+
+  protected play(yogaClass: YogaClassData): void {
+    this.startVideo.set(true)
+  }
+
   
 }

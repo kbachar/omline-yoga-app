@@ -1,0 +1,10 @@
+@if (yogaStyleDescription(); as styleDescription) {
+<div class="container" [style.background]="styleDescription.backgroundColor">
+    <img [src]="styleDescription.mobileYogaImg">
+    <div class="title">
+        <h1>{{styleDescription.id}}</h1>
+        <h1>{{styleDescription.title}}</h1>
+    </div>
+    <p>{{styleDescription.innerDescription}}</p>
+</div>
+}

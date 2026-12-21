@@ -1,5 +1,10 @@
 <app-mobile-header-component></app-mobile-header-component>
-<div class="mobile-yoga-page">
+@if (yogaStyleDescription(); as description) {
+<app-mobile-class-header [yogaStyleDescription]="description"></app-mobile-class-header>
+}
+
+<div class="container">
+
     @for (item of yogaClasses$ | async; track item) {
     <app-mobile-yoga-class-component [yogaClass]="item"></app-mobile-yoga-class-component>
     }
